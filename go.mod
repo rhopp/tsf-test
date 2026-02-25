@@ -229,9 +229,9 @@ require (
 )
 
 // Local development: point to the local e2e-tests checkout.
-// To switch to a remote commit, replace this with:
-//   replace github.com/konflux-ci/e2e-tests => github.com/konflux-ci/e2e-tests v0.0.0-<timestamp>-<commit>
-replace github.com/konflux-ci/e2e-tests => /home/rhopp/git/e2e-tests
+replace github.com/konflux-ci/e2e-tests => github.com/konflux-ci/e2e-tests v0.0.0-20260225095508-4cb4f031cf9a
+
+// replace github.com/konflux-ci/e2e-tests => /home/rhopp/git/e2e-tests
 
 // All replace directives from e2e-tests/go.mod must be duplicated here.
 // Go does NOT transitively apply replace directives from dependencies.

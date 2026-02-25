@@ -59,7 +59,11 @@ const (
 	releasePipelinePath           = "pipelines/managed/push-to-external-registry/push-to-external-registry.yaml"
 )
 
-var _ = framework.TsfDemoSuiteDescribe(ginkgo.Label(tsfTestLabel), func() {
+func tsfDemoSuiteDescribe(args ...interface{}) bool {
+	return ginkgo.Describe("[tsf-demo-suite]", args)
+}
+
+var _ = tsfDemoSuiteDescribe(ginkgo.Label(tsfTestLabel), func() {
 	defer ginkgo.GinkgoRecover()
 
 	var userNamespace string
@@ -124,6 +128,7 @@ var _ = framework.TsfDemoSuiteDescribe(ginkgo.Label(tsfTestLabel), func() {
 		// Remove all resources created by the tests
 		ginkgo.AfterAll(func() {
 			if !(os.Getenv("E2E_SKIP_CLEANUP") == "true") && !ginkgo.CurrentSpecReport().Failed() {
+				gomega.Expect(fw.AsKubeAdmin.ReleaseController.DeleteReleasePlan("tsf-release", userNamespace, false)).To(gomega.Succeed())
 				gomega.Expect(fw.AsKubeAdmin.HasController.DeleteApplication(applicationName, userNamespace, false)).To(gomega.Succeed())
 				gomega.Expect(fw.AsKubeAdmin.CommonController.DeleteNamespace(managedNamespace)).To(gomega.Succeed())
 
@@ -137,6 +142,7 @@ var _ = framework.TsfDemoSuiteDescribe(ginkgo.Label(tsfTestLabel), func() {
 					gomega.Expect(err.Error()).To(gomega.ContainSubstring("Reference does not exist"))
 				}
 				gomega.Expect(build.CleanupWebhooks(fw, componentRepositoryName)).ShouldNot(gomega.HaveOccurred())
+				gomega.Expect(fw.AsKubeAdmin.CommonController.DeleteNamespace(userNamespace)).To(gomega.Succeed())
 			}
 		})
 

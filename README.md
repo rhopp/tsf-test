@@ -4,7 +4,7 @@ End-to-end test suite for TSF (Trusted Software Factory) instances.
 
 ## Prerequisites
 
-- **TSF instance** with a valid `KUBECONFIG`
+- **KUBECONFIG** pointing to a cluster with TSF installed
 - **GitHub org** with a fork/clone of [konflux-ci/testrepo](https://github.com/konflux-ci/testrepo)
 - **GitHub token** (PAT) with repo access to the org above
 - **Quay org** accessible by the TSF instance's image-controller
@@ -25,5 +25,5 @@ End-to-end test suite for TSF (Trusted Software Factory) instances.
 3. Source the env file and run:
    ```
    source my-test.env
-   ./tsf-test.test --ginkgo.v --ginkgo.label-filter="tsf-demo"
+   ./bin/tsf.test --ginkgo.v --ginkgo.label-filter="tsf-demo"
    ```

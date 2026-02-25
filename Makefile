@@ -1,4 +1,4 @@
-BINARY_NAME ?= tsf-test.test
+BINARY_NAME ?= ./bin/tsf.test
 GINKGO_LABEL_FILTER ?= tsf-demo
 GINKGO_FLAGS ?= --ginkgo.v --ginkgo.label-filter="$(GINKGO_LABEL_FILTER)"
 
@@ -13,6 +13,7 @@ tidy:
 
 # Compile the test binary
 build: tidy
+	mkdir -p $(dir $(BINARY_NAME))
 	go test -c -o $(BINARY_NAME) ./cmd/
 
 # Run tests directly via go test
@@ -24,4 +25,4 @@ run: build
 	./$(BINARY_NAME) $(GINKGO_FLAGS)
 
 clean:
-	rm -f $(BINARY_NAME)
+	rm -rf $(dir $(BINARY_NAME))
