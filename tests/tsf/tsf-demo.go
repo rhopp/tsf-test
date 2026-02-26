@@ -88,9 +88,9 @@ var _ = tsfDemoSuiteDescribe(ginkgo.Label(tsfTestLabel), func() {
 	var mergeResult *github.PullRequestMergeResult
 
 	// Component configuration - using a simple test repository
+	var gitSourceUrl string
 	const (
-		gitSourceUrl               = "https://github.com/rhopp-rhtap-testing/testrepo"
-		gitSourceRevision          = "47517b7ad6a09ada952f3de7eb8da729ffbf3d6d"
+		gitSourceRevision          = "1255dc36534b9db7b99efbc281117435ea03255f"
 		gitSourceDefaultBranchName = "main"
 		dockerFilePath             = "Dockerfile"
 
@@ -105,6 +105,11 @@ var _ = tsfDemoSuiteDescribe(ginkgo.Label(tsfTestLabel), func() {
 			if os.Getenv(constants.SKIP_PAC_TESTS_ENV) == "true" {
 				ginkgo.Skip("Skipping this test due to configuration issue with Spray proxy")
 			}
+
+			githubOrg := os.Getenv("MY_GITHUB_ORG")
+			gomega.Expect(githubOrg).NotTo(gomega.BeEmpty(), "MY_GITHUB_ORG env var is not set")
+			gitSourceUrl = fmt.Sprintf("https://github.com/%s/testrepo", githubOrg)
+
 			fw, err = framework.NewFramework(utils.GetGeneratedNamespace(tsfTestLabel))
 			gomega.Expect(err).NotTo(gomega.HaveOccurred())
 			userNamespace = fw.UserNamespace
