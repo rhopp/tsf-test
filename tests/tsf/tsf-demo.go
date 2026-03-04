@@ -147,7 +147,6 @@ var _ = tsfDemoSuiteDescribe(ginkgo.Label(tsfTestLabel), func() {
 					gomega.Expect(err.Error()).To(gomega.ContainSubstring("Reference does not exist"))
 				}
 				gomega.Expect(build.CleanupWebhooks(fw, componentRepositoryName)).ShouldNot(gomega.HaveOccurred())
-				gomega.Expect(fw.AsKubeAdmin.CommonController.DeleteNamespace(userNamespace)).To(gomega.Succeed())
 			}
 		})
 
